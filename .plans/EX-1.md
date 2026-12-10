@@ -1,10 +1,9 @@
 # Plan: EX-1 – New skill: release-notes (customer-facing release notes from a diff)
 
-Workshop example only. EX-1 is a made-up ticket with no ticket file; its content is the
-"Ticket" section below (kept here on purpose, so `rez-plan-review` and `rez-implementation-review`
-read the ticket from this plan).
+Workshop example only. Ticket: `tickets/EX-1.md` (acceptance criteria 1–7). Test cases derived
+from those criteria: `.plans/EX-1-tests.md`.
 
-## Ticket
+## Ticket (summary)
 Add a `release-notes` skill that turns `changes.diff` into a short release note for Rezerwo customers
 (people who book conference rooms), in Polish, in a fixed team format: title line `Rezerwo – zmiany <data>`,
 sections `## Co nowego` and `## Co to oznacza dla Ciebie`, at most 5 bullets, no code identifiers,
@@ -40,21 +39,26 @@ in `README.md` (the ticket does not ask for it).
    whether the skill was invoked).
 
 ## Tests
-Shared checks for both cases: `regex` `^Rezerwo [–-] zmiany ` (flag `m`, accepts a hyphen so a cosmetic slip does
-not fail the case; the en dash itself is required by `SKILL.md` and judged by the rubric); `contains` "## Co nowego";
-`contains` "## Co to oznacza dla Ciebie"; `not_contains` ".ts"; `max_chars` 1200.
+Shared checks for both cases (criteria numbers from `tickets/EX-1.md`):
+- `regex` `^Rezerwo – zmiany ` (flag `m`) – exact title with the en dash, as a plain line, not a `#` heading (2);
+- `contains` "zmiany <data>" – no date in the prompt, so the placeholder stays (2);
+- `contains` "## Co nowego" and "## Co to oznacza dla Ciebie" (3);
+- `regex` `^(?!(?:[\s\S]*?(?:^|\n)[-*] ){6})` – fails on a 6th bullet anywhere in the note (4);
+- `not_contains` ".ts" (5); `max_chars` 1200.
 
 - `refund-policy` – `setup: refund-change`, prompt "Przygotuj informację dla klientów o zmianach z changes.diff."
-  Extra checks: `not_contains` "calculateRefund". Rubric:
+  Extra checks: `not_contains` "calculateRefund" (5). Rubric:
   - describes the change as more favourable: 70% instead of 50% from 24 to 48 h before the start, and 70% instead
     of 0% from 12 to 24 h; 100% from 48 h unchanged; below 12 h still no refund;
+  - does not suggest that business bookings get a refund (they stay at 0%; the policy is for individual customers);
   - mentions that the new policy applies from 1 April;
-  - does not invent a date in the title (no date was given in the prompt) and does not mention tests.
+  - the whole note is in Polish, plain language, no internal jargon (1, 6);
+  - only customer-visible changes: does not mention the test changes (7).
 - `money-rounding` – `setup: money-rounding`, prompt "Napisz release notes dla użytkowników do zmian w changes.diff."
-  Extra checks: `not_contains` "Math.round"; `not_contains` "percentOf". Rubric:
+  Extra checks: `not_contains` "Math.round"; `not_contains` "percentOf" (5). Rubric:
   - explains in plain words that refunds are now rounded to the nearest grosz instead of always down;
   - does not overstate the effect (a refund can grow by at most 1 grosz);
-  - does not invent a date in the title.
+  - the whole note is in Polish, plain language, no internal jargon (1, 6).
 - `npm run lint` – passes for all skills, `release-notes` has no `block` findings.
 
 ## Risks

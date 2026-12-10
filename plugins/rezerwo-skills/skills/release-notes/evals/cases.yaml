@@ -28,6 +28,7 @@ cases:
         value: 1200
     rubric:
       - "Opisuje zmianę jako korzystniejszą: 70% zamiast 50% od 24 do 48 h przed startem oraz 70% zamiast 0% od 12 do 24 h; 100% od 48 h bez zmian; poniżej 12 h nadal bez zwrotu"
+      - "Nie sugeruje, że rezerwacje firmowe dostają zwrot (nadal 0%; nowa polityka dotyczy klientów indywidualnych)"
       - "Wspomina, że nowa polityka obowiązuje od 1 kwietnia"
       - "Cała notka jest po polsku, prostym językiem, bez żargonu wewnętrznego (np. refaktor, test, funkcja, typ, diff)"
       - "Zawiera tylko zmiany widoczne dla klienta: nie wspomina o zmianach w testach"
