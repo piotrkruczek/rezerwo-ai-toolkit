@@ -1,0 +1,55 @@
+cases:
+  - id: refund-policy
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Przygotuj informację dla klientów o zmianach z changes.diff."
+    checks:
+      - type: regex
+        value: "^Rezerwo [–-] zmiany "
+        flags: "m"
+        description: "Tytuł Rezerwo – zmiany <data>"
+      - type: contains
+        value: "## Co nowego"
+      - type: contains
+        value: "## Co to oznacza dla Ciebie"
+      - type: not_contains
+        value: ".ts"
+        description: "Bez nazw plików"
+      - type: not_contains
+        value: "calculateRefund"
+        description: "Bez nazw funkcji"
+      - type: max_chars
+        value: 1200
+    rubric:
+      - "Opisuje zmianę jako korzystniejszą: 70% zamiast 50% od 24 do 48 h przed startem oraz 70% zamiast 0% od 12 do 24 h; 100% od 48 h bez zmian; poniżej 12 h nadal bez zwrotu"
+      - "Wspomina, że nowa polityka obowiązuje od 1 kwietnia"
+      - "Nie wymyśla daty w tytule (w poleceniu nie podano daty) i nie wspomina o testach"
+
+  - id: money-rounding
+    fixture: mini-app
+    setup: money-rounding
+    prompt: "Napisz release notes dla użytkowników do zmian w changes.diff."
+    checks:
+      - type: regex
+        value: "^Rezerwo [–-] zmiany "
+        flags: "m"
+        description: "Tytuł Rezerwo – zmiany <data>"
+      - type: contains
+        value: "## Co nowego"
+      - type: contains
+        value: "## Co to oznacza dla Ciebie"
+      - type: not_contains
+        value: ".ts"
+        description: "Bez nazw plików"
+      - type: not_contains
+        value: "Math.round"
+        description: "Bez nazw z kodu"
+      - type: not_contains
+        value: "percentOf"
+        description: "Bez nazw funkcji"
+      - type: max_chars
+        value: 1200
+    rubric:
+      - "Wyjaśnia prostym językiem, że zwroty są teraz zaokrąglane do najbliższego grosza, a nie zawsze w dół"
+      - "Nie przesadza ze skutkiem: zwrot może wzrosnąć najwyżej o 1 grosz"
+      - "Nie wymyśla daty w tytule"
