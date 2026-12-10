@@ -1,6 +1,6 @@
 # Przypadki testowe: EX-1 – skill release-notes
 
-Kryteria akceptacji 1–7 z `tickets/EX-1.md` (tu K1–K7). Wygenerowane według skilla `tests-from-criteria`.
+Kryteria z sekcji „Ticket” w `.plans/EX-1.md`, ponumerowane K1–K7. Wygenerowane według skilla `tests-from-criteria`.
 
 ### TC-1.1 [pozytywny] Notka po polsku dla zmiany polityki zwrotów
 - Given: plik `changes.diff` z łatką `refund-change` (12–48 h → 70%, poniżej 12 h → 0%)

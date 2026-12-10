@@ -1,9 +1,9 @@
 # Plan: EX-1 – New skill: release-notes (customer-facing release notes from a diff)
 
-Workshop example only. Ticket: `tickets/EX-1.md` (acceptance criteria 1–7). Test cases derived
-from those criteria: `.plans/EX-1-tests.md`.
+Workshop example only. EX-1 has no ticket file; the ticket is the "Ticket" section below
+(criteria 1–7 in the order listed there). Test cases derived from those criteria: `.plans/EX-1-tests.md`.
 
-## Ticket (summary)
+## Ticket
 Add a `release-notes` skill that turns `changes.diff` into a short release note for Rezerwo customers
 (people who book conference rooms), in Polish, in a fixed team format: title line `Rezerwo – zmiany <data>`,
 sections `## Co nowego` and `## Co to oznacza dla Ciebie`, at most 5 bullets, no code identifiers,
@@ -39,7 +39,7 @@ in `README.md` (the ticket does not ask for it).
    whether the skill was invoked).
 
 ## Tests
-Shared checks for both cases (criteria numbers from `tickets/EX-1.md`):
+Shared checks for both cases (criteria numbers 1–7 from the "Ticket" section):
 - `regex` `^Rezerwo – zmiany ` (flag `m`) – exact title with the en dash, as a plain line, not a `#` heading (2);
 - `contains` "zmiany <data>" – no date in the prompt, so the placeholder stays (2);
 - `contains` "## Co nowego" and "## Co to oznacza dla Ciebie" (3);
